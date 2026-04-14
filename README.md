@@ -1,21 +1,20 @@
-Campus Rent Hub - Pitch & Technical Documentation
+Campus Rent Hub
 
-==================================================
 1. Project Overview
-==================================================
+
 "Campus Rent Hub" is a full-stack, secure web application designed to facilitate the sharing, renting, and trading of resources among university students on campus. Whether it's expensive lab equipment, electronics, engineering tools, or textbooks, the platform provides a centralized, trustworthy space where students can list their unused items for rent, and others can temporarily acquire what they need.
 
-==================================================
+
 2. Technology Stack
-==================================================
+
 The platform uses a highly robust, modern stack that prioritizes structure and performance:
 - Frontend Layer: React.js (via Vite) for a highly responsive single-page application (SPA). It uses React Router for seamless navigation, the Context API for state management, Recharts for rendering the analytics dashboard, and pure vanilla CSS to guarantee an original, clean aesthetic.
 - Backend/Server Layer: Node.js powered by the Express.js framework, establishing a secure RESTful API environment.
 - Database Layer: MySQL - A highly reliable relational database management system perfectly suited for the highly structured, transaction-heavy nature of financial ledgers and rental records.
 
-==================================================
+
 3. How the APIs Work in the Process
-==================================================
+
 The system operates on a decoupled RESTful HTTP architecture. The React frontend handles the interface, and the Node.js backend handles business logic and database reading. They speak to one another purely via API calls.
 
 - Authentication & Security: When a user logs in, the `/api/auth/login` endpoint validates their credentials by comparing their input with hashed passwords stored via `bcrypt`. Upon success, the server generates a secure JWT (JSON Web Token). The frontend stores this token and safely attaches it as a header to all subsequent API requests.
@@ -23,9 +22,8 @@ The system operates on a decoupled RESTful HTTP architecture. The React frontend
 - Transactions (`/api/bookings` & `/api/payments`): Booking an item triggers an API that verifies item availability to prevent scheduling conflicts, logically locks the requested dates, and computes the complete price securely on the server-side. Subsequent payment flows hit transition APIs that safely update the booking status upon payment clearance.
 - Real-time Analytics (`/api/analytics`): The dashboard polls APIs summarizing total revenue and item popularity. Instead of transmitting mountains of raw data to the browser, the server executes fast, complex SQL aggregation queries behind the scenes, and finally returning an ultra-lightweight JSON summary response.
 
-==================================================
 4. Deep Dive into the Database Architecture (SQL)
-==================================================
+
 The true backbone of this application is its highly structured, relational MySQL database. Because rentals fundamentally involve strict transaction ledgers, clear dates, secure financial records, and calendar scheduling, a Structured Query Language (SQL) database is vastly superior here compared to a document-based NoSQL (like MongoDB) database. 
 
 Why? Because SQL strictly follows foundational ACID properties (Atomicity, Consistency, Isolation, Durability) which guarantee that if the system crashes halfway through a complex payment transaction, the database entirely rolls it back securely rather than saving a corrupted or incomplete half-record.
